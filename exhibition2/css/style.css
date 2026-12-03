@@ -1,0 +1,211 @@
+:root {
+  --cream: #f6ece4;
+  --pink: #f4d3e2; 
+  --rose: #b77a88;
+  --wine: #5e1f2c;
+  --ink: #2a1a1f;
+}
+
+html {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;                
+  background-color: #2a1c1c;            
+}
+
+body {
+margin: 0;
+position: relative;
+  width: min(100vw, 177.8vh);
+  min-width: 900px;                  
+  aspect-ratio: 2576 / 1449;         
+  background: url("../img/background.jpg") center / 100% 100% no-repeat;
+  container-type: inline-size;       
+  color: var(--ink);
+  font-family: 'Glass Antiqua', Georgia, serif;
+
+}
+
+.about h1,
+.about h2 {
+  position: absolute;
+ left: 20%;
+  width: 57%;
+  margin: 0;
+  text-align: center;
+  font-weight: normal;
+}
+
+h1 {
+  top: 58.4%;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 2.6cqw;
+  line-height: 1;
+  color: var(--pink);
+}
+
+h2 {
+  top: 63.4%;
+  font-size: 0.95cqw;
+  letter-spacing: 0.25cqw;
+  color: #d8b9c4;
+}
+
+.about p {
+  position: absolute;
+  left: 24.3%;  top: 77.6%;  width: 49%;  height: 16.4%;
+  margin: 0;
+  overflow-y: auto;                   
+  font-size: 1.05cqw;
+  line-height: 1.4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rose) transparent;
+}
+
+.work {
+  position: absolute;
+ top: 11.5%;
+ width: 14.32%;
+  aspect-ratio: 1175 / 2123;          
+  perspective: 1200px;                
+}
+
+.work:nth-child(1) { left: 23.34%; }
+.work:nth-child(2) { left: 41.34%; }
+.work:nth-child(3) { left: 59.34%; }
+
+
+.flip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.box {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.work:hover .box {
+  transform: translateY(-1.5%);       
+}
+.flip:checked + .box {
+  transform: rotateY(180deg);         
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;        
+  filter: drop-shadow(0 1cqw 1.2cqw rgba(0, 0, 0, 0.7));
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+.front::after,
+.back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("../img/dollbox.png") center / 100% 100% no-repeat;
+  pointer-events: none;               
+}
+
+.front img {
+  position: absolute;
+  left: 15%;  top: 12.5%;  width: 66.5%;  height: 69.5%;
+  object-fit: cover;
+  filter: sepia(25%);
+  background-color: #3b2c33;          
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  left: 15%;  top: 12.5%;  width: 66.5%;  height: 69.5%;
+     z-index: 1;
+  background: linear-gradient(115deg,
+    transparent 28%, rgba(255, 255, 255, 0.35) 36%, transparent 44%,
+    transparent 60%, rgba(255, 255, 255, 0.18) 64%, transparent 68%);
+}
+
+.front h3,
+.front .label {
+  position: absolute;
+  left: 24%;
+  width: 45%;
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.front h3 {
+  top: 77.5%;
+  height: 11%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+  font-weight: normal;
+  font-size: 1.05cqw;
+  color: var(--wine);
+}
+
+.front h3 em {
+  font-style: normal;
+}
+
+.work:nth-child(3) .front h3 {
+  font-size: 0.95cqw;                
+}
+
+.front .label {
+  top: 3.4%;
+ left: 34%;
+ width: 54%;
+ font-size: 0.89cqw;
+ color: var(--wine);
+} 
+.back::before {
+  content: "";
+  position: absolute;
+  left: 15%;  top: 12.5%;  width: 66.5%;  height: 69.5%;
+  z-index: 1;
+  background-color: var(--cream);
+}
+
+.back p {
+  position: absolute;
+  left: 19%;  top: 17%;  width: 58.5%;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.98cqw;
+  line-height: 1.5;
+}
+
+.back a {
+  position: absolute;
+  left: 24%;  top: 77.5%;  width: 45%;  height: 11%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.78cqw;
+  line-height: 1.2;
+  color: var(--wine);
+  text-decoration: none;
+}
+
+.back a:hover {
+  color: var(--rose);
+  text-decoration: underline;
+}
